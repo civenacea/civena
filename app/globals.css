@@ -1,0 +1,232 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-petroleum: var(--petroleum);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-ink: var(--gold-ink);
+  --color-hairline: var(--hairline);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  color-scheme: light;
+  --background: #f7f8f8;
+  --foreground: #182631;
+  --card: #ffffff;
+  --card-foreground: #182631;
+  --popover: #ffffff;
+  --popover-foreground: #182631;
+  --primary: #071827;
+  --primary-foreground: #f7f8f8;
+  --secondary: #103d52;
+  --secondary-foreground: #f7f8f8;
+  --accent: #c6a46a;
+  --accent-foreground: #071827;
+  --muted: #eceff0;
+  --muted-foreground: #51626d;
+  --destructive: #a63a2a;
+  --border: #dce2e5;
+  --input: #dce2e5;
+  --ring: #c6a46a;
+  --navy: #071827;
+  --navy-deep: #0a1723;
+  --petroleum: #103d52;
+  --gold: #c6a46a;
+  --gold-soft: #e2d1af;
+  --gold-ink: #80643a;
+  --hairline: rgba(7, 24, 39, 0.12);
+  --radius: 0.25rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  background-color: var(--background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-editorial {
+    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12;
+  }
+  .container-narrow {
+    @apply mx-auto w-full max-w-3xl px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply font-sans text-[0.6875rem] font-semibold uppercase tracking-[0.28em];
+  }
+  .display-hero {
+    @apply font-display text-[clamp(2.75rem,7.2vw,7.25rem)] leading-[0.92] font-extrabold tracking-[-0.035em];
+  }
+  .display-xl {
+    @apply font-display text-[clamp(2rem,4.6vw,4.25rem)] leading-[1.02] font-bold tracking-[-0.03em];
+  }
+  .display-lg {
+    @apply font-display text-[clamp(1.75rem,3.2vw,3rem)] leading-[1.08] font-bold tracking-[-0.025em];
+  }
+  .display-md {
+    @apply font-display text-[clamp(1.35rem,2vw,1.85rem)] leading-[1.18] font-bold tracking-[-0.02em];
+  }
+  .prose-editorial {
+    @apply text-[1.0625rem] leading-[1.75] text-foreground/85;
+  }
+  .prose-editorial p + p {
+    @apply mt-5;
+  }
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+  .gold-rule {
+    @apply block h-px w-full bg-gold/50;
+  }
+  .card-lift {
+    transition:
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .card-lift:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* Leaflet map themed for the dark regional section */
+.civena-map.leaflet-container {
+  background: #071827;
+  font-family: var(--font-inter), sans-serif;
+}
+.civena-map .leaflet-tile-pane {
+  filter: brightness(0.68) saturate(0.78) contrast(1.08);
+}
+.civena-map .leaflet-control-zoom a {
+  background: rgba(7, 24, 39, 0.9);
+  color: #e2d1af;
+  border-color: rgba(198, 164, 106, 0.35);
+}
+.civena-map .leaflet-control-zoom a:hover {
+  background: #103d52;
+  color: #ffffff;
+}
+.civena-map.leaflet-container .leaflet-control-attribution {
+  background: rgba(7, 24, 39, 0.78);
+  color: rgba(247, 248, 248, 0.6);
+  font-size: 10px;
+  padding: 2px 6px;
+  backdrop-filter: blur(4px);
+}
+.civena-map.leaflet-container .leaflet-control-attribution a {
+  color: rgba(226, 209, 175, 0.9);
+}
+.civena-map .leaflet-popup-content-wrapper,
+.civena-map .leaflet-popup-tip {
+  background: #0a1723;
+  color: #f7f8f8;
+  border: 1px solid rgba(198, 164, 106, 0.35);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  border-radius: 2px;
+}
+.civena-map .leaflet-popup-content {
+  margin: 12px 14px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.civena-map .leaflet-popup-close-button {
+  color: rgba(226, 209, 175, 0.8);
+}
+.civena-map .civena-icon {
+  background: transparent;
+  border: 0;
+}
+.civena-map .civena-pin {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #c6a46a;
+  border: 2px solid #071827;
+  box-shadow: 0 0 0 4px rgba(198, 164, 106, 0.25);
+  transition: transform 0.25s ease;
+}
+.civena-map .civena-pin--hub {
+  background: #f7f8f8;
+  border-color: #c6a46a;
+}
+.civena-map .civena-pin:hover {
+  transform: scale(1.35);
+}
